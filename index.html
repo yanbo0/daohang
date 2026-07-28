@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政策收集 · 常用网址</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, 'Microsoft YaHei', sans-serif;
+            background: #f5f8fc;
+            padding: 25px 18px 50px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 顶栏 */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 24px;
+            padding: 18px 26px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 22px;
+            color: #0b1e33;
+            font-weight: 700;
+        }
+        .header h1 span {
+            background: #eef3fa;
+            font-size: 14px;
+            font-weight: 400;
+            padding: 2px 14px;
+            border-radius: 40px;
+            margin-left: 12px;
+            color: #2a4c7a;
+        }
+        .header .count-badge {
+            font-size: 14px;
+            color: #3b5f8a;
+            background: #e9eff7;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+
+        /* 搜索框 */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 22px 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            margin-bottom: 28px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f1f4f9;
+            border-radius: 60px;
+            padding: 0 20px;
+            max-width: 620px;
+            margin: 0 auto;
+            transition: 0.2s;
+        }
+        .search-box:hover {
+            background: #e9eef5;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            flex: 1;
+            height: 46px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        .search-box input::placeholder {
+            color: #8a9aa8;
+        }
+        .search-box button {
+            background: transparent;
+            border: none;
+            font-size: 17px;
+            color: #2a7de1;
+            cursor: pointer;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+        .search-box button:hover {
+            color: #1a5cb5;
+        }
+
+        /* 分类卡片 */
+        .category {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 22px 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            margin-bottom: 22px;
+            transition: 0.15s;
+        }
+        .category-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b1e33;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #edf2f7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .category-title .tag {
+            background: #dce5f0;
+            color: #1f3f62;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 0 12px;
+            border-radius: 30px;
+        }
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 0;
+        }
+        .link-item {
+            display: inline-block;
+            width: 200px;
+            padding: 7px 10px 7px 0;
+            color: #1a304a;
+            text-decoration: none;
+            font-size: 14.5px;
+            border-radius: 5px;
+            transition: 0.1s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .link-item:hover {
+            background: #eff4fb;
+            color: #1a5cb5;
+        }
+        .link-item::before {
+            content: "• ";
+            color: #2a7de1;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .link-item {
+                width: 150px;
+                font-size: 14px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: start;
+                gap: 8px;
+            }
+        }
+        @media (max-width: 480px) {
+            .link-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 顶栏 -->
+    <div class="header">
+        <h1>📋 政策收集 <span>常用网址</span></h1>
+        <div class="count-badge">共 49 个站点</div>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-section">
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="在此输入搜索的文字，按回车键即可搜索" />
+            <button id="searchBtn">搜索</button>
+        </div>
+    </div>
+
+    <!-- ====== 国家 ====== -->
+    <div class="category">
+        <div class="category-title">🏛 国家 <span class="tag">4</span></div>
+        <div class="links-grid">
+            <a class="link-item" href="https://www.miit.gov.cn/index.html" target="_blank">工业和信息化部</a>
+            <a class="link-item" href="https://www.ndrc.gov.cn/" target="_blank">国家发展和改革委员会</a>
+            <a class="link-item" href="http://www.nhc.gov.cn/" target="_blank">国家卫生健康委员会</a>
+            <a class="link-item" href="https://www.most.gov.cn/index.html" target="_blank">科学技术部</a>
+        </div>
+    </div>
+
+    <!-- ====== 省级 ====== -->
+    <div class="category">
+        <div class="category-title">🏢 省级 <span class="tag">15</span></div>
+        <div class="links-grid">
+            <a class="link-item" href="https://www.scjg.gov.cn/home.html" target="_blank">四川省国防科学技术工业办公室</a>
+            <a class="link-item" href="https://kjt.sc.gov.cn/" target="_blank">四川省科学技术厅</a>
+            <a class="link-item" href="http://rst.sc.gov.cn/rst/index.shtml" target="_blank">四川省人力资源和社会保障厅</a>
+            <a class="link-item" href="http://103.203.218.251:8081/zcpsqd/home" target="_blank">四川省职称评审系统</a>
+            <a class="link-item" href="http://jxt.sc.gov.cn/" target="_blank">四川省经济和信息化厅</a>
+            <a class="link-item" href="http://fgw.sc.gov.cn/" target="_blank">四川省发展和改革委员会</a>
+            <a class="link-item" href="http://www.scrcgz.com/" target="_blank">四川人才工作网</a>
+            <a class="link-item" href="https://wsjkw.sc.gov.cn/" target="_blank">四川省卫生健康委员会</a>
+            <a class="link-item" href="https://mzt.sc.gov.cn/" target="_blank">四川省民政厅</a>
+            <a class="link-item" href="https://edu.sc.gov.cn/" target="_blank">四川省教育厅</a>
+            <a class="link-item" href="https://swt.sc.gov.cn/" target="_blank">四川省商务厅</a>
+            <a class="link-item" href="https://nynct.sc.gov.cn/" target="_blank">四川省农业农村厅</a>
+            <a class="link-item" href="https://wlt.sc.gov.cn/scwlt/index.shtml" target="_blank">四川省文化和旅游厅</a>
+            <a class="link-item" href="https://www.sckx.org.cn/" target="_blank">四川省科学技术协会</a>
+            <a class="link-item" href="https://www.scdsjzx.cn/" target="_blank">四川省大数据中心</a>
+            <a class="link-item" href="https://scjgj.sc.gov.cn/" target="_blank">四川省市场监督管理局</a>
+            <a class="link-item" href="https://sthjt.sc.gov.cn/" target="_blank">四川省生态环境厅</a>
+            <a class="link-item" href="https://scippc.cn/" target="_blank">四川省知识产权保护中心</a>
+        </div>
+    </div>
+
+    <!-- ====== 市级 ====== -->
+    <div class="category">
+        <div class="category-title">🏙 市级 <span class="tag">14</span></div>
+        <div class="links-grid">
+            <a class="link-item" href="http://cdhrss.chengdu.gov.cn/" target="_blank">成都市人力资源和社会保障局</a>
+            <a class="link-item" href="http://cddrc.chengdu.gov.cn/" target="_blank">成都市发展和改革委员会</a>
+            <a class="link-item" href="https://cdmzj.chengdu.gov.cn/" target="_blank">成都市民政局</a>
+            <a class="link-item" href="https://scjg.chengdu.gov.cn/" target="_blank">成都市市场监督管理局</a>
+            <a class="link-item" href="https://cdkx.org.cn/" target="_blank">成都市科学技术协会</a>
+            <a class="link-item" href="http://cdst.chengdu.gov.cn" target="_blank">成都市科学技术局</a>
+            <a class="link-item" href="https://sww.chengdu.gov.cn/" target="_blank">成都市商务局</a>
+            <a class="link-item" href="https://cdwglj.chengdu.gov.cn/" target="_blank">成都市文化广电旅游局</a>
+            <a class="link-item" href="https://cdwjw.chengdu.gov.cn/" target="_blank">成都市卫生健康委员会</a>
+            <a class="link-item" href="https://cdjx.chengdu.gov.cn/" target="_blank">成都市经济和信息化局</a>
+            <a class="link-item" href="https://edu.chengdu.gov.cn/" target="_blank">成都市教育局</a>
+            <a class="link-item" href="https://cdagri.chengdu.gov.cn/" target="_blank">成都市农业农村局</a>
+            <a class="link-item" href="https://cdtc.chengdu.gov.cn/" target="_blank">成都市投资促进局</a>
+            <a class="link-item" href="https://cdnpo.cdszhmz.cn/" target="_blank">成都市社会组织和社工网</a>
+            <a class="link-item" href="https://kjj.cq.gov.cn/" target="_blank">重庆市科学技术局</a>
+        </div>
+    </div>
+
+    <!-- ====== 区级 ====== -->
+    <div class="category">
+        <div class="category-title">🧭 区级 <span class="tag">12</span></div>
+        <div class="links-grid">
+            <a class="link-item" href="http://www.cdht.gov.cn/" target="_blank">高新区管理委员会</a>
+            <a class="link-item" href="http://www.cdtf.gov.cn" target="_blank">天府新区管理委员会</a>
+            <a class="link-item" href="https://www.cdwh.gov.cn/wuhou/c121556/green_jkj.shtml" target="_blank">武侯区经济科技和信息化局</a>
+            <a class="link-item" href="https://www.longquanyi.gov.cn/lqyqzfmhwz_gb/c129097/bm_xjj.shtml" target="_blank">龙泉驿区新经济和科技局</a>
+            <a class="link-item" href="http://www.cdqingyang.gov.cn/kjxj/bm_index.shtml" target="_blank">青羊区新经济和科技局</a>
+            <a class="link-item" href="http://www.chongzhou.gov.cn/chongzhou/c138944/bm_jkxj.shtml" target="_blank">崇州市经济科技和信息化局</a>
+            <a class="link-item" href="https://www.chenghua.gov.cn/gkml/xzgfxwj/column-index-1.shtml" target="_blank">成华区人民政府</a>
+            <a class="link-item" href="https://www.xindu.gov.cn/gkml/cdsxdqrmzfbgs/xzgfxwj/column-index-1.shtml" target="_blank">新都区人民政府</a>
+            <a class="link-item" href="https://www.wenjiang.gov.cn/service/policy" target="_blank">温江区人民政府</a>
+            <a class="link-item" href="http://www.shuangliu.gov.cn/gkml/xzgfxwj/column-index-1.shtml" target="_blank">双流区人民政府</a>
+            <a class="link-item" href="http://www.pidu.gov.cn/pidu/c152661/ajax_wj.shtml" target="_blank">郫都区人民政府</a>
+            <a class="link-item" href="https://www.pujiang.gov.cn/pjxrmzf/c160193/zcwj.shtml" target="_blank">蒲江县人民政府</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('searchInput');
+
+    function performSearch() {
+        const query = searchInput.value.trim();
+        if (query) {
+            window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
+        }
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') performSearch();
+    });
+</script>
+</body>
+</html>
