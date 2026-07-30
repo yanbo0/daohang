@@ -22,7 +22,6 @@
             max-width: 1320px;
             width: 100%;
         }
-
         .header {
             display: flex;
             flex-wrap: wrap;
@@ -55,7 +54,6 @@
             padding: 4px 16px;
             border-radius: 40px;
         }
-
         .search-section {
             background: white;
             border-radius: 20px;
@@ -100,14 +98,12 @@
         .search-box button:hover {
             color: #1a5cb5;
         }
-
         .category {
             background: white;
             border-radius: 20px;
             padding: 18px 22px 16px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             margin-bottom: 22px;
-            transition: 0.15s;
         }
         .category-title {
             font-size: 18px;
@@ -157,13 +153,14 @@
             margin-left: 4px;
             font-weight: 500;
         }
-        .link-item .remark-blue {
-            color: #1a5cb5;
-            font-size: 12px;
-            margin-left: 4px;
-            font-weight: 400;
+        .link-item .order-num {
+            display: inline-block;
+            min-width: 24px;
+            color: #6b7f96;
+            font-weight: 500;
+            font-size: 13px;
+            margin-right: 2px;
         }
-
         .city-group {
             width: 100%;
             margin-top: 6px;
@@ -185,11 +182,6 @@
             border-radius: 30px;
             color: #3b5f8a;
         }
-        .city-group:first-of-type {
-            margin-top: 0;
-        }
-
-        /* 成都单独板块突出样式 */
         .category-chengdu {
             background: #f0f7ff;
             border: 2px solid #b7d4f5;
@@ -197,7 +189,6 @@
             padding: 18px 22px 16px;
             box-shadow: 0 4px 16px rgba(0, 80, 180, 0.08);
             margin-bottom: 22px;
-            transition: 0.15s;
         }
         .category-chengdu .category-title {
             border-bottom-color: #b7d4f5;
@@ -214,57 +205,31 @@
             background: #e3effb;
             color: #0f4d8a;
         }
-
-        /* 序号样式 */
-        .link-item .order-num {
-            display: inline-block;
-            min-width: 24px;
-            color: #6b7f96;
-            font-weight: 500;
-            font-size: 13px;
-            margin-right: 2px;
-        }
-
         @media (max-width: 700px) {
-            .link-item {
-                width: 200px;
-                font-size: 14px;
-            }
-            .header {
-                flex-direction: column;
-                align-items: start;
-                gap: 8px;
-            }
+            .link-item { width: 200px; font-size: 14px; }
+            .header { flex-direction: column; align-items: start; gap: 8px; }
         }
         @media (max-width: 480px) {
-            .link-item {
-                width: 100%;
-            }
+            .link-item { width: 100%; }
         }
     </style>
 </head>
 <body>
 <div class="container" id="app">
-    <!-- 顶栏 -->
     <div class="header">
         <h1>📋 政策收集 <span>常用网址</span></h1>
         <div class="count-badge" id="totalCount">加载中…</div>
     </div>
-
-    <!-- 搜索框 -->
     <div class="search-section">
         <div class="search-box">
             <input id="searchInput" type="text" placeholder="在此输入搜索的文字，按回车键即可搜索" />
             <button id="searchBtn">搜索</button>
         </div>
     </div>
-
-    <!-- 由 JavaScript 动态渲染各板块 -->
     <div id="categoriesContainer"></div>
 </div>
 
 <script>
-    // ===================== 数据 =====================
     const data = {
         national: [
             { name: '工业和信息化部', url: 'https://www.miit.gov.cn/index.html' },
@@ -371,12 +336,8 @@
             ]
         },
         district: {
-            '高新区': [
-                { name: '高新区管理委员会', url: 'http://www.cdht.gov.cn/' }
-            ],
-            '天府新区': [
-                { name: '天府新区管理委员会', url: 'http://www.cdtf.gov.cn' }
-            ],
+            '高新区': [{ name: '高新区管理委员会', url: 'http://www.cdht.gov.cn/' }],
+            '天府新区': [{ name: '天府新区管理委员会', url: 'http://www.cdtf.gov.cn' }],
             '成华区': [
                 { name: '成华区人民政府', url: 'https://www.chenghua.gov.cn/' },
                 { name: '成华区人民政府（经信）', url: 'https://www.chenghua.gov.cn/gkml/cdschqxjjhkjj/qtwj/column-index-1.shtml' },
@@ -403,9 +364,7 @@
                 { name: '郫都区发展和改革局', url: 'http://www.pidu.gov.cn/gkml/cdspdqfzhggj/home.shtml' },
                 { name: '郫都区经济和信息化局', url: 'http://www.pidu.gov.cn/gkml/cdspdqjjhxxhj/home.shtml' }
             ],
-            '蒲江县': [
-                { name: '蒲江县人民政府', url: 'https://www.pujiang.gov.cn/pjxrmzf/c160193/zcwj.shtml' }
-            ],
+            '蒲江县': [{ name: '蒲江县人民政府', url: 'https://www.pujiang.gov.cn/pjxrmzf/c160193/zcwj.shtml' }],
             '武侯区': [
                 { name: '武侯区人民政府', url: 'https://www.cdwh.gov.cn/gkml/cdswhqxjjhkjjqjxj/xzgfxwj/column-index-1.shtml' },
                 { name: '武侯区经济科技和信息化局', url: 'https://www.cdwh.gov.cn/' },
@@ -461,9 +420,7 @@
                 { name: '都江堰市发展和改革局', url: 'http://www.djy.gov.cn/gkml/djysfzhggj/home.shtml' },
                 { name: '都江堰市经济科技和信息化局', url: 'http://www.djy.gov.cn/gkml/djysjjkjhxxhj/home.shtml' }
             ],
-            '彭州市': [
-                { name: '彭州市发展和改革局', url: 'https://www.pengzhou.gov.cn/gkml/sfzhggj/home.shtml' }
-            ],
+            '彭州市': [{ name: '彭州市发展和改革局', url: 'https://www.pengzhou.gov.cn/gkml/sfzhggj/home.shtml' }],
             '邛崃市': [
                 { name: '邛崃市发展和改革局', url: 'http://www.qionglai.gov.cn/gkml/qlsfzhggj/home.shtml' },
                 { name: '邛崃市经济科技和信息化局', url: 'http://www.qionglai.gov.cn/gkml/qlsjjkjhxxhj/home.shtml' }
@@ -479,104 +436,67 @@
         }
     };
 
-    // ===================== 渲染函数 =====================
     function renderCategories() {
-        try {
-            const container = document.getElementById('categoriesContainer');
-            if (!container) {
-                console.error('容器元素 #categoriesContainer 未找到');
-                return;
-            }
+        const container = document.getElementById('categoriesContainer');
+        if (!container) return;
+        let html = '', total = 0;
 
-            let html = '';
-            let total = 0;
+        function renderLinkList(items, startIndex = 1) {
+            let s = '', idx = startIndex;
+            items.forEach(item => {
+                total++;
+                let remarkHtml = item.remark ? `<span class="${item.remarkClass || 'remark'}">${item.remark}</span>` : '';
+                const titleAttr = item.title ? ` title="${item.title}"` : '';
+                s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}><span class="order-num">${idx}.</span> ${item.name} ${remarkHtml}</a>`;
+                idx++;
+            });
+            return s;
+        }
 
-            // 辅助：渲染一个链接列表（带序号）
-            function renderLinkList(items, startIndex = 1) {
-                let s = '';
-                let idx = startIndex;
+        function renderGroupedLinks(groupObj) {
+            let s = '';
+            for (const [groupName, items] of Object.entries(groupObj)) {
+                s += `<div class="city-group">📍 ${groupName} <span class="city-tag">${items.length}</span></div>`;
                 items.forEach(item => {
                     total++;
-                    let remarkHtml = '';
-                    if (item.remark) {
-                        const cls = item.remarkClass || 'remark';
-                        remarkHtml = `<span class="${cls}">${item.remark}</span>`;
-                    }
+                    let remarkHtml = item.remark ? `<span class="${item.remarkClass || 'remark'}">${item.remark}</span>` : '';
                     const titleAttr = item.title ? ` title="${item.title}"` : '';
-                    s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}><span class="order-num">${idx}.</span> ${item.name} ${remarkHtml}</a>`;
-                    idx++;
+                    s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}>${item.name} ${remarkHtml}</a>`;
                 });
-                return s;
             }
-
-            // 辅助：渲染带分组的链接（无序号）
-            function renderGroupedLinks(groupObj) {
-                let s = '';
-                for (const [groupName, items] of Object.entries(groupObj)) {
-                    s += `<div class="city-group">📍 ${groupName} <span class="city-tag">${items.length}</span></div>`;
-                    items.forEach(item => {
-                        total++;
-                        let remarkHtml = '';
-                        if (item.remark) {
-                            const cls = item.remarkClass || 'remark';
-                            remarkHtml = `<span class="${cls}">${item.remark}</span>`;
-                        }
-                        const titleAttr = item.title ? ` title="${item.title}"` : '';
-                        s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}>${item.name} ${remarkHtml}</a>`;
-                    });
-                }
-                return s;
-            }
-
-            // 1. 国家
-            html += `<div class="category"><div class="category-title">🏛 国家 <span class="tag">${data.national.length}</span></div><div class="links-grid">${renderLinkList(data.national, 1)}</div></div>`;
-
-            // 2. 省级
-            html += `<div class="category"><div class="category-title">🏢 省级 <span class="tag">${data.provincial.length}</span></div><div class="links-grid">${renderLinkList(data.provincial, 1)}</div></div>`;
-
-            // 3. 成都市（单独板块）
-            html += `<div class="category-chengdu"><div class="category-title">🏙 成都市 <span class="tag">${data.chengdu.length}</span> <span style="font-size:13px;font-weight:400;color:#1a6bc4;margin-left:4px;">★ 单独列出</span></div><div class="links-grid">${renderLinkList(data.chengdu, 1)}</div></div>`;
-
-            // 4. 其他市级
-            const otherCityCount = Object.values(data.otherCities).reduce((acc, arr) => acc + arr.length, 0);
-            html += `<div class="category"><div class="category-title">🏙 其他市级 <span class="tag">${otherCityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.otherCities)}</div></div>`;
-
-            // 5. 区级
-            const districtCount = Object.values(data.district).reduce((acc, arr) => acc + arr.length, 0);
-            html += `<div class="category"><div class="category-title">🧭 区级 <span class="tag">${districtCount}</span></div><div class="links-grid">${renderGroupedLinks(data.district)}</div></div>`;
-
-            // 6. 县级
-            const countyCount = Object.values(data.county).reduce((acc, arr) => acc + arr.length, 0);
-            html += `<div class="category"><div class="category-title">🏘 县级 <span class="tag">${countyCount}</span></div><div class="links-grid">${renderGroupedLinks(data.county)}</div></div>`;
-
-            // 7. 代管市
-            const cityCount = Object.values(data.countyCities).reduce((acc, arr) => acc + arr.length, 0);
-            html += `<div class="category"><div class="category-title">🏘 代管市 <span class="tag">${cityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.countyCities)}</div></div>`;
-
-            container.innerHTML = html;
-            document.getElementById('totalCount').textContent = `共 ${total} 个站点`;
-        } catch (error) {
-            console.error('渲染过程中发生错误:', error);
-            document.getElementById('categoriesContainer').innerHTML = '<p style="color:red;padding:20px;">页面加载出错，请刷新重试。</p>';
+            return s;
         }
+
+        html += `<div class="category"><div class="category-title">🏛 国家 <span class="tag">${data.national.length}</span></div><div class="links-grid">${renderLinkList(data.national, 1)}</div></div>`;
+        html += `<div class="category"><div class="category-title">🏢 省级 <span class="tag">${data.provincial.length}</span></div><div class="links-grid">${renderLinkList(data.provincial, 1)}</div></div>`;
+        html += `<div class="category-chengdu"><div class="category-title">🏙 成都市 <span class="tag">${data.chengdu.length}</span> <span style="font-size:13px;font-weight:400;color:#1a6bc4;margin-left:4px;">★ 单独列出</span></div><div class="links-grid">${renderLinkList(data.chengdu, 1)}</div></div>`;
+        
+        const otherCityCount = Object.values(data.otherCities).reduce((acc, arr) => acc + arr.length, 0);
+        html += `<div class="category"><div class="category-title">🏙 其他市级 <span class="tag">${otherCityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.otherCities)}</div></div>`;
+        
+        const districtCount = Object.values(data.district).reduce((acc, arr) => acc + arr.length, 0);
+        html += `<div class="category"><div class="category-title">🧭 区级 <span class="tag">${districtCount}</span></div><div class="links-grid">${renderGroupedLinks(data.district)}</div></div>`;
+        
+        const countyCount = Object.values(data.county).reduce((acc, arr) => acc + arr.length, 0);
+        html += `<div class="category"><div class="category-title">🏘 县级 <span class="tag">${countyCount}</span></div><div class="links-grid">${renderGroupedLinks(data.county)}</div></div>`;
+        
+        const cityCount = Object.values(data.countyCities).reduce((acc, arr) => acc + arr.length, 0);
+        html += `<div class="category"><div class="category-title">🏘 代管市 <span class="tag">${cityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.countyCities)}</div></div>`;
+
+        container.innerHTML = html;
+        document.getElementById('totalCount').textContent = `共 ${total} 个站点`;
     }
 
-    // ===================== 搜索功能 =====================
     document.addEventListener('DOMContentLoaded', function() {
-        // 页面加载完成后执行渲染
         renderCategories();
-
-        // 绑定搜索事件
         const searchBtn = document.getElementById('searchBtn');
         const searchInput = document.getElementById('searchInput');
-
         if (searchBtn) {
             searchBtn.addEventListener('click', function() {
                 const query = searchInput.value.trim();
                 if (query) window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
             });
         }
-
         if (searchInput) {
             searchInput.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter') {
