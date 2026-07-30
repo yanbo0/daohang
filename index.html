@@ -136,7 +136,7 @@
         }
         .link-item {
             display: inline-block;
-            width: 230px;
+            width: 260px;
             padding: 7px 10px 7px 0;
             color: #1a304a;
             text-decoration: none;
@@ -150,11 +150,6 @@
         .link-item:hover {
             background: #eff4fb;
             color: #1a5cb5;
-        }
-        .link-item::before {
-            content: "• ";
-            color: #2a7de1;
-            font-weight: bold;
         }
         .link-item .remark {
             color: #b91c1c;
@@ -220,9 +215,19 @@
             color: #0f4d8a;
         }
 
+        /* 序号样式 */
+        .link-item .order-num {
+            display: inline-block;
+            min-width: 24px;
+            color: #6b7f96;
+            font-weight: 500;
+            font-size: 13px;
+            margin-right: 2px;
+        }
+
         @media (max-width: 700px) {
             .link-item {
-                width: 180px;
+                width: 200px;
                 font-size: 14px;
             }
             .header {
@@ -269,7 +274,7 @@
         ],
         provincial: [
             { name: '四川省国防科学技术工业办公室', url: 'https://www.scjg.gov.cn/home.html' },
-            { name: '四川省科学技术厅（发得晚）', url: 'https://kjt.sc.gov.cn/', remark: '（发得晚）', remarkClass: 'remark-blue' },
+            { name: '四川省科学技术厅', url: 'https://kjt.sc.gov.cn/' },
             { name: '四川省人力资源和社会保障厅', url: 'http://rst.sc.gov.cn/rst/index.shtml' },
             { name: '四川省职称评审系统', url: 'http://103.203.218.251:8081/zcpsqd/home', remark: '★重点', remarkClass: 'remark', title: '重点关注：自贡市、德阳市、绵阳市、遂宁市、内江市、乐山市、眉山市、宜宾市' },
             { name: '四川省经济和信息化厅', url: 'http://jxt.sc.gov.cn/' },
@@ -287,7 +292,6 @@
             { name: '四川省生态环境厅', url: 'https://sthjt.sc.gov.cn/' },
             { name: '四川省知识产权保护中心', url: 'https://scippc.cn/' }
         ],
-        // 成都市单独
         chengdu: [
             { name: '成都市人力资源和社会保障局', url: 'http://cdhrss.chengdu.gov.cn/' },
             { name: '成都市发展和改革委员会', url: 'http://cddrc.chengdu.gov.cn/' },
@@ -304,7 +308,6 @@
             { name: '成都市投资促进局', url: 'https://cdtc.chengdu.gov.cn/' },
             { name: '成都市社会组织和社工网', url: 'https://cdnpo.cdszhmz.cn/' }
         ],
-        // 其他市级（按城市分组）
         otherCities: {
             '重庆市': [
                 { name: '重庆市科学技术局', url: 'https://kjj.cq.gov.cn/' },
@@ -367,7 +370,6 @@
                 { name: '眉山市发展和改革委员会', url: 'https://www.ms.gov.cn/xxgkpt/xxgk-list-bm.jsp?urltype=tree.TreeTempUrl&wbtreeid=5674&pubid=1021&wbdeptcode=sfgw' }
             ]
         },
-        // 区级（按区名分组）
         district: {
             '高新区': [
                 { name: '高新区管理委员会', url: 'http://www.cdht.gov.cn/' }
@@ -440,7 +442,6 @@
                 { name: '青羊区新经济和科技局', url: 'http://www.cdqingyang.gov.cn/kjxj/bm_index.shtml' }
             ]
         },
-        // 县级（按县名分组）
         county: {
             '金堂县': [
                 { name: '金堂县发展和改革局', url: 'http://www.jintang.gov.cn/gkml/jtxfzhggj/home.shtml' },
@@ -455,7 +456,6 @@
                 { name: '蒲江县经济科技和信息化局', url: 'https://www.pujiang.gov.cn/gkml/pjxjjkjhxxhj/home.shtml' }
             ]
         },
-        // 代管市（按市名分组）
         countyCities: {
             '都江堰市': [
                 { name: '都江堰市发展和改革局', url: 'http://www.djy.gov.cn/gkml/djysfzhggj/home.shtml' },
@@ -481,33 +481,20 @@
 
     // ===================== 渲染函数 =====================
     function renderCategories() {
-        const container = document.getElementById('categoriesContainer');
-        let html = '';
+        try {
+            const container = document.getElementById('categoriesContainer');
+            if (!container) {
+                console.error('容器元素 #categoriesContainer 未找到');
+                return;
+            }
 
-        // 计算总链接数（用于显示）
-        let total = 0;
+            let html = '';
+            let total = 0;
 
-        // 辅助：渲染一个链接列表（无分组）
-        function renderLinkList(items) {
-            let s = '';
-            items.forEach(item => {
-                total++;
-                let remarkHtml = '';
-                if (item.remark) {
-                    const cls = item.remarkClass || 'remark';
-                    remarkHtml = `<span class="${cls}">${item.remark}</span>`;
-                }
-                const titleAttr = item.title ? ` title="${item.title}"` : '';
-                s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}>${item.name} ${remarkHtml}</a>`;
-            });
-            return s;
-        }
-
-        // 辅助：渲染带分组的链接（如市级、区级等）
-        function renderGroupedLinks(groupObj) {
-            let s = '';
-            for (const [groupName, items] of Object.entries(groupObj)) {
-                s += `<div class="city-group">📍 ${groupName} <span class="city-tag">${items.length}</span></div>`;
+            // 辅助：渲染一个链接列表（带序号）
+            function renderLinkList(items, startIndex = 1) {
+                let s = '';
+                let idx = startIndex;
                 items.forEach(item => {
                     total++;
                     let remarkHtml = '';
@@ -516,56 +503,89 @@
                         remarkHtml = `<span class="${cls}">${item.remark}</span>`;
                     }
                     const titleAttr = item.title ? ` title="${item.title}"` : '';
-                    s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}>${item.name} ${remarkHtml}</a>`;
+                    s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}><span class="order-num">${idx}.</span> ${item.name} ${remarkHtml}</a>`;
+                    idx++;
                 });
+                return s;
             }
-            return s;
+
+            // 辅助：渲染带分组的链接（无序号）
+            function renderGroupedLinks(groupObj) {
+                let s = '';
+                for (const [groupName, items] of Object.entries(groupObj)) {
+                    s += `<div class="city-group">📍 ${groupName} <span class="city-tag">${items.length}</span></div>`;
+                    items.forEach(item => {
+                        total++;
+                        let remarkHtml = '';
+                        if (item.remark) {
+                            const cls = item.remarkClass || 'remark';
+                            remarkHtml = `<span class="${cls}">${item.remark}</span>`;
+                        }
+                        const titleAttr = item.title ? ` title="${item.title}"` : '';
+                        s += `<a class="link-item" href="${item.url}" target="_blank"${titleAttr}>${item.name} ${remarkHtml}</a>`;
+                    });
+                }
+                return s;
+            }
+
+            // 1. 国家
+            html += `<div class="category"><div class="category-title">🏛 国家 <span class="tag">${data.national.length}</span></div><div class="links-grid">${renderLinkList(data.national, 1)}</div></div>`;
+
+            // 2. 省级
+            html += `<div class="category"><div class="category-title">🏢 省级 <span class="tag">${data.provincial.length}</span></div><div class="links-grid">${renderLinkList(data.provincial, 1)}</div></div>`;
+
+            // 3. 成都市（单独板块）
+            html += `<div class="category-chengdu"><div class="category-title">🏙 成都市 <span class="tag">${data.chengdu.length}</span> <span style="font-size:13px;font-weight:400;color:#1a6bc4;margin-left:4px;">★ 单独列出</span></div><div class="links-grid">${renderLinkList(data.chengdu, 1)}</div></div>`;
+
+            // 4. 其他市级
+            const otherCityCount = Object.values(data.otherCities).reduce((acc, arr) => acc + arr.length, 0);
+            html += `<div class="category"><div class="category-title">🏙 其他市级 <span class="tag">${otherCityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.otherCities)}</div></div>`;
+
+            // 5. 区级
+            const districtCount = Object.values(data.district).reduce((acc, arr) => acc + arr.length, 0);
+            html += `<div class="category"><div class="category-title">🧭 区级 <span class="tag">${districtCount}</span></div><div class="links-grid">${renderGroupedLinks(data.district)}</div></div>`;
+
+            // 6. 县级
+            const countyCount = Object.values(data.county).reduce((acc, arr) => acc + arr.length, 0);
+            html += `<div class="category"><div class="category-title">🏘 县级 <span class="tag">${countyCount}</span></div><div class="links-grid">${renderGroupedLinks(data.county)}</div></div>`;
+
+            // 7. 代管市
+            const cityCount = Object.values(data.countyCities).reduce((acc, arr) => acc + arr.length, 0);
+            html += `<div class="category"><div class="category-title">🏘 代管市 <span class="tag">${cityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.countyCities)}</div></div>`;
+
+            container.innerHTML = html;
+            document.getElementById('totalCount').textContent = `共 ${total} 个站点`;
+        } catch (error) {
+            console.error('渲染过程中发生错误:', error);
+            document.getElementById('categoriesContainer').innerHTML = '<p style="color:red;padding:20px;">页面加载出错，请刷新重试。</p>';
         }
-
-        // 1. 国家
-        html += `<div class="category"><div class="category-title">🏛 国家 <span class="tag">${data.national.length}</span></div><div class="links-grid">${renderLinkList(data.national)}</div></div>`;
-
-        // 2. 省级
-        html += `<div class="category"><div class="category-title">🏢 省级 <span class="tag">${data.provincial.length}</span></div><div class="links-grid">${renderLinkList(data.provincial)}</div></div>`;
-
-        // 3. 成都市（单独板块）
-        html += `<div class="category-chengdu"><div class="category-title">🏙 成都市 <span class="tag">${data.chengdu.length}</span> <span style="font-size:13px;font-weight:400;color:#1a6bc4;margin-left:4px;">★ 单独列出</span></div><div class="links-grid">${renderLinkList(data.chengdu)}</div></div>`;
-
-        // 4. 其他市级
-        const otherCityCount = Object.values(data.otherCities).reduce((acc, arr) => acc + arr.length, 0);
-        html += `<div class="category"><div class="category-title">🏙 其他市级 <span class="tag">${otherCityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.otherCities)}</div></div>`;
-
-        // 5. 区级
-        const districtCount = Object.values(data.district).reduce((acc, arr) => acc + arr.length, 0);
-        html += `<div class="category"><div class="category-title">🧭 区级 <span class="tag">${districtCount}</span></div><div class="links-grid">${renderGroupedLinks(data.district)}</div></div>`;
-
-        // 6. 县级
-        const countyCount = Object.values(data.county).reduce((acc, arr) => acc + arr.length, 0);
-        html += `<div class="category"><div class="category-title">🏘 县级 <span class="tag">${countyCount}</span></div><div class="links-grid">${renderGroupedLinks(data.county)}</div></div>`;
-
-        // 7. 代管市
-        const cityCount = Object.values(data.countyCities).reduce((acc, arr) => acc + arr.length, 0);
-        html += `<div class="category"><div class="category-title">🏘 代管市 <span class="tag">${cityCount}</span></div><div class="links-grid">${renderGroupedLinks(data.countyCities)}</div></div>`;
-
-        container.innerHTML = html;
-        // 更新总数
-        document.getElementById('totalCount').textContent = `共 ${total} 个站点`;
     }
 
     // ===================== 搜索功能 =====================
-    document.getElementById('searchBtn').addEventListener('click', function() {
-        const query = document.getElementById('searchInput').value.trim();
-        if (query) window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
-    });
-    document.getElementById('searchInput').addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-            const query = this.value.trim();
-            if (query) window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
+    document.addEventListener('DOMContentLoaded', function() {
+        // 页面加载完成后执行渲染
+        renderCategories();
+
+        // 绑定搜索事件
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchInput');
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', function() {
+                const query = searchInput.value.trim();
+                if (query) window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const query = this.value.trim();
+                    if (query) window.open(`https://www.baidu.com/s?wd=${encodeURIComponent(query)}`, '_blank');
+                }
+            });
         }
     });
-
-    // 页面加载后渲染
-    renderCategories();
 </script>
 </body>
 </html>
