@@ -198,6 +198,32 @@
             margin-top: 0;
         }
 
+        /* —— 成都单独板块 突出样式 —— */
+        .category-chengdu {
+            background: #f0f7ff;
+            border: 2px solid #b7d4f5;
+            border-radius: 20px;
+            padding: 18px 22px 16px;
+            box-shadow: 0 4px 16px rgba(0, 80, 180, 0.08);
+            margin-bottom: 22px;
+            transition: 0.15s;
+        }
+        .category-chengdu .category-title {
+            border-bottom-color: #b7d4f5;
+            color: #0b2b4a;
+        }
+        .category-chengdu .category-title .tag {
+            background: #c7defa;
+            color: #1a4c7a;
+        }
+        .category-chengdu .link-item::before {
+            color: #1a6bc4;
+        }
+        .category-chengdu .link-item:hover {
+            background: #e3effb;
+            color: #0f4d8a;
+        }
+
         @media (max-width: 700px) {
             .link-item {
                 width: 180px;
@@ -222,7 +248,7 @@
         <!-- 顶栏 -->
         <div class="header">
             <h1>📋 政策收集 <span>常用网址</span></h1>
-            <div class="count-badge">共 75 个站点</div>
+            <div class="count-badge">共 87 个站点</div>
         </div>
 
         <!-- 搜索框 -->
@@ -251,7 +277,7 @@
                 <a class="link-item" href="https://www.scjg.gov.cn/home.html" target="_blank">四川省国防科学技术工业办公室</a>
                 <a class="link-item" href="https://kjt.sc.gov.cn/" target="_blank">四川省科学技术厅 <span class="remark-blue">（发得晚）</span></a>
                 <a class="link-item" href="http://rst.sc.gov.cn/rst/index.shtml" target="_blank">四川省人力资源和社会保障厅</a>
-                <a class="link-item" href="http://103.203.218.251:8081/zcpsqd/home" target="_blank">四川省职称评审系统 <span class="remark">★重点</span></a>
+                <a class="link-item" href="http://103.203.218.251:8081/zcpsqd/home" target="_blank" title="重点关注：自贡市、德阳市、绵阳市、遂宁市、内江市、乐山市、眉山市、宜宾市">四川省职称评审系统 <span class="remark">★重点</span></a>
                 <a class="link-item" href="http://jxt.sc.gov.cn/" target="_blank">四川省经济和信息化厅</a>
                 <a class="link-item" href="http://fgw.sc.gov.cn/" target="_blank">四川省发展和改革委员会</a>
                 <a class="link-item" href="http://www.scrcgz.com/" target="_blank">四川人才工作网</a>
@@ -269,13 +295,10 @@
             </div>
         </div>
 
-        <!-- ====== 市级 ====== -->
-        <div class="category">
-            <div class="category-title">🏙 市级 <span class="tag">36</span></div>
+        <!-- ====== ★ 成都市（单独列出） ====== -->
+        <div class="category-chengdu">
+            <div class="category-title">🏙 成都市 <span class="tag">14</span> <span style="font-size:13px;font-weight:400;color:#1a6bc4;margin-left:4px;">★ 单独列出</span></div>
             <div class="links-grid">
-
-                <!-- 成都市 -->
-                <div class="city-group">📍 成都市 <span class="city-tag">14</span></div>
                 <a class="link-item" href="http://cdhrss.chengdu.gov.cn/" target="_blank">成都市人力资源和社会保障局</a>
                 <a class="link-item" href="http://cddrc.chengdu.gov.cn/" target="_blank">成都市发展和改革委员会</a>
                 <a class="link-item" href="https://cdmzj.chengdu.gov.cn/" target="_blank">成都市民政局</a>
@@ -290,6 +313,13 @@
                 <a class="link-item" href="https://cdagri.chengdu.gov.cn/" target="_blank">成都市农业农村局</a>
                 <a class="link-item" href="https://cdtc.chengdu.gov.cn/" target="_blank">成都市投资促进局</a>
                 <a class="link-item" href="https://cdnpo.cdszhmz.cn/" target="_blank">成都市社会组织和社工网</a>
+            </div>
+        </div>
+
+        <!-- ====== 其他市级（不含成都） ====== -->
+        <div class="category">
+            <div class="category-title">🏙 其他市级 <span class="tag">34</span></div>
+            <div class="links-grid">
 
                 <!-- 重庆市 -->
                 <div class="city-group">📍 重庆市 <span class="city-tag">1</span></div>
@@ -336,6 +366,30 @@
                 <a class="link-item" href="https://kjj.luzhou.gov.cn/" target="_blank">泸州市科学技术局</a>
                 <a class="link-item" href="https://jxj.luzhou.gov.cn/" target="_blank">泸州市经济和信息化局</a>
                 <a class="link-item" href="https://fgw.luzhou.gov.cn/" target="_blank">泸州市发展和改革委员会</a>
+
+                <!-- 德阳市 -->
+                <div class="city-group">📍 德阳市 <span class="city-tag">3</span></div>
+                <a class="link-item" href="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2074" target="_blank">德阳市科学技术局</a>
+                <a class="link-item" href="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2071" target="_blank">德阳市经济和信息化局</a>
+                <a class="link-item" href="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2020" target="_blank">德阳市发展和改革委员会</a>
+
+                <!-- 资阳市 -->
+                <div class="city-group">📍 资阳市 <span class="city-tag">3</span></div>
+                <a class="link-item" href="https://www.ziyang.gov.cn/zysrmzf/bmgkzn/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%B1%80" target="_blank">资阳市科学技术局</a>
+                <a class="link-item" href="https://www.ziyang.gov.cn/zysrmzf/bmqtwj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E7%BB%8F%E6%B5%8E%E5%92%8C%E4%BF%A1%E6%81%AF%E5%8C%96%E5%B1%80&cid=1819771623938392064&status=nrlist" target="_blank">资阳市经济和信息化局</a>
+                <a class="link-item" href="https://www.ziyang.gov.cn/zysrmzf/bmgkzn/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%8F%91%E5%B1%95%E5%92%8C%E6%94%B9%E9%9D%A9%E5%A7%94%E5%91%98%E4%BC%9A" target="_blank">资阳市发展和改革委员会</a>
+
+                <!-- 乐山市 -->
+                <div class="city-group">📍 乐山市 <span class="city-tag">3</span></div>
+                <a class="link-item" href="https://www.leshan.gov.cn/lsswszf/bmxxgk/92337829/index.html" target="_blank">乐山市科学技术局</a>
+                <a class="link-item" href="https://www.leshan.gov.cn/lsswszf/bmxxgk/92337815/index.html" target="_blank">乐山市经济和信息化局</a>
+                <a class="link-item" href="https://www.leshan.gov.cn/lsswszf/bmxxgk/92337981/index.html" target="_blank">乐山市发展和改革委员会</a>
+
+                <!-- 眉山市 -->
+                <div class="city-group">📍 眉山市 <span class="city-tag">3</span></div>
+                <a class="link-item" href="https://www.ms.gov.cn/xxgkpt/xxgk-list-bm.jsp?urltype=tree.TreeTempUrl&wbtreeid=5674&pubid=1015&wbdeptcode=skjj" target="_blank">眉山市科学技术局</a>
+                <a class="link-item" href="https://www.ms.gov.cn/xxgkpt/xxgk-list-bm.jsp?urltype=tree.TreeTempUrl&wbtreeid=5674&pubid=1014&wbdeptcode=sjxw" target="_blank">眉山市经济和信息化局</a>
+                <a class="link-item" href="https://www.ms.gov.cn/xxgkpt/xxgk-list-bm.jsp?urltype=tree.TreeTempUrl&wbtreeid=5674&pubid=1021&wbdeptcode=sfgw" target="_blank">眉山市发展和改革委员会</a>
 
             </div>
         </div>
