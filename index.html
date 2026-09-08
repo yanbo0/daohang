@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>✨ 任务协作平台（通用接口版）</title>
+    <title>✨ 任务协作平台（直连版）</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js">
     </script>
     <style>
-        /* 样式与之前完全相同，此处省略以节省篇幅，实际部署时请保留完整样式 */
-        /* 请参考之前回复中的完整样式 */
+        /* 样式略（与之前相同），可沿用之前的样式 */
         * {
             margin: 0;
             padding: 0;
@@ -692,7 +691,7 @@
 </head>
 <body>
 
-    <!-- ===== 应用主体 ===== -->
+    <!-- ===== 应用主体（HTML 与之前相同） ===== -->
     <div class="app" id="app">
         <header class="header">
             <h1>任务协作平台 <span class="status-indicator" id="syncStatus">🟢 在线</span></h1>
@@ -734,7 +733,7 @@
         </div>
     </div>
 
-    <!-- ===== 模态框：发布项目 ===== -->
+    <!-- 模态框（与之前相同） -->
     <div class="modal-overlay" id="projectModal">
         <div class="modal">
             <h2>
@@ -768,7 +767,6 @@
         </div>
     </div>
 
-    <!-- ===== 模态框：管理小人 ===== -->
     <div class="modal-overlay" id="小人Modal">
         <div class="modal">
             <h2>
@@ -789,7 +787,6 @@
         </div>
     </div>
 
-    <!-- ===== 模态框：发送任务 ===== -->
     <div class="modal-overlay" id="taskModal">
         <div class="modal">
             <h2>
@@ -823,7 +820,6 @@
         </div>
     </div>
 
-    <!-- ===== 模态框：任务清单 ===== -->
     <div class="modal-overlay task-list-modal" id="taskListModal">
         <div class="modal">
             <h2>
@@ -845,12 +841,8 @@
         </div>
     </div>
 
-    <!-- ===== Toast ===== -->
     <div class="toast" id="toast"></div>
 
-    <!-- ============================================================ -->
-    <!-- JavaScript（使用 App.SuperTable.FreeQuery 万能接口） -->
-    <!-- ============================================================ -->
     <script>
         // ================================================================
         //  1. YesApi 配置
@@ -867,6 +859,7 @@
         }
 
         async function callYesApi(service, params = {}) {
+            // 对于 FreeQuery，不需要额外参数
             const allParams = {
                 s: service,
                 app_key: APP_KEY,
@@ -903,35 +896,37 @@
         }
 
         // ================================================================
-        //  3. 数据存储层（使用 SuperTable 通用接口）
+        //  3. 数据存储层（直连 SQL）
         // ================================================================
         const Store = {
-            // ---- 查询列表（使用 FreeQuery） ----
+            // 加载所有数据：使用 FreeQuery 执行 SELECT 语句
             async loadAllData() {
                 try {
-                    console.log('🔄 开始加载所有数据...');
-                    // 注意：FreeQuery 需要传递 where 条件（JSON 字符串）
+                    // 注意：表名和字段名需与你后台一致
+                    const sqlProjects = 'SELECT * FROM projects ORDER BY id DESC';
+                    const sqlPersons = 'SELECT * FROM persons ORDER BY id DESC';
+                    const sqlTasks = 'SELECT * FROM tasks ORDER BY id DESC';
+
+                    // 注意：FreeQuery 的参数是 sql，不是 model_name
                     const [projects, persons, tasks] = await Promise.all([
-                        callYesApi('App.SuperTable.FreeQuery', {
-                            model_name: 'projects',
-                            where: JSON.stringify({})  // 空条件
-                        }),
-                        callYesApi('App.SuperTable.FreeQuery', {
-                            model_name: 'persons',
-                            where: JSON.stringify({})
-                        }),
-                        callYesApi('App.SuperTable.FreeQuery', {
-                            model_name: 'tasks',
-                            where: JSON.stringify({})
-                        })
+                        callYesApi('App.SuperTable.FreeQuery', { sql: sqlProjects }),
+                        callYesApi('App.SuperTable.FreeQuery', { sql: sqlPersons }),
+                        callYesApi('App.SuperTable.FreeQuery', { sql: sqlTasks })
                     ]);
-                    console.log('📊 projects 原始返回:', projects);
-                    console.log('📊 persons 原始返回:', persons);
-                    console.log('📊 tasks 原始返回:', tasks);
-                    // 兼容多种返回格式
-                    const projList = Array.isArray(projects) ? projects : (projects.list || projects.data || []);
-                    const persList = Array.isArray(persons) ? persons : (persons.list || persons.data || []);
-                    const taskList = Array.isArray(tasks) ? tasks : (tasks.list || tasks.data || []);
+
+                    // 提取结果：FreeQuery 返回 data 字段，里面可能包含 list 或 data 或直接是数组
+                    const extractList = (data) => {
+                        if (!data) return [];
+                        if (Array.isArray(data)) return data;
+                        if (data.list) return data.list;
+                        if (data.data) return Array.isArray(data.data) ? data.data : [];
+                        return [];
+                    };
+
+                    const projList = extractList(projects);
+                    const persList = extractList(persons);
+                    const taskList = extractList(tasks);
+
                     console.log(`✅ 解析完成: 项目 ${projList.length} 个, 小人 ${persList.length} 个, 任务 ${taskList.length} 个`);
                     return { projects: projList, persons: persList, tasks: taskList };
                 } catch (e) {
@@ -940,98 +935,59 @@
                 }
             },
 
-            // ---- 创建数据（使用 ICanDolt 万能变更接口） ----
+            // 插入项目
             async addProject(data) {
-                const params = {
-                    model_name: 'projects',
-                    data: {
-                        item_name: data.name,
-                        startDate: data.startDate || '',
-                        endDate: data.endDate || '',
-                        requirements: data.requirements || ''
-                    }
-                };
-                const result = await callYesApi('App.SuperTable.ICanDolt', params);
-                console.log('✅ 项目创建结果:', result);
-                // 返回新增的 ID（如果成功）
-                return { id: result.id || result.insert_id, ...data };
+                const sql = `INSERT INTO projects (item_name, startDate, endDate, requirements, add_time) VALUES ('${data.name}', '${data.startDate || ''}', '${data.endDate || ''}', '${data.requirements || ''}', NOW())`;
+                const result = await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
+                // 返回插入的 ID（可能需要额外查询，但这里返回成功即可）
+                return { id: result.insert_id || Date.now(), ...data };
             },
 
+            // 删除项目（根据 id）
             async deleteProject(id) {
-                await callYesApi('App.SuperTable.FreeUpdate', {
-                    model_name: 'projects',
-                    where: JSON.stringify({ id: id }),
-                    data: { id: id } // 实际上 delete 操作要用 ICanDolt 的 delete 模式，但这里简化
-                });
-                // 更准确：使用 ICanDolt 删除
-                await callYesApi('App.SuperTable.ICanDolt', {
-                    model_name: 'projects',
-                    action: 'delete',
-                    where: JSON.stringify({ id: id })
-                });
+                const sql = `DELETE FROM projects WHERE id = ${id}`;
+                await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
                 return true;
             },
 
+            // 插入小人
             async addPerson(data) {
-                const params = {
-                    model_name: 'persons',
-                    data: {
-                        personname: data.name
-                    }
-                };
-                const result = await callYesApi('App.SuperTable.ICanDolt', params);
-                console.log('✅ 小人创建结果:', result);
-                return { id: result.id || result.insert_id, ...data };
+                const sql = `INSERT INTO persons (personname, add_time) VALUES ('${data.name}', NOW())`;
+                const result = await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
+                return { id: result.insert_id || Date.now(), ...data };
             },
 
+            // 更新小人
             async updatePerson(id, data) {
-                await callYesApi('App.SuperTable.ICanDolt', {
-                    model_name: 'persons',
-                    action: 'update',
-                    where: JSON.stringify({ id: id }),
-                    data: { personname: data.name }
-                });
+                const sql = `UPDATE persons SET personname = '${data.name}' WHERE id = ${id}`;
+                await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
                 return true;
             },
 
+            // 删除小人
             async deletePerson(id) {
-                await callYesApi('App.SuperTable.ICanDolt', {
-                    model_name: 'persons',
-                    action: 'delete',
-                    where: JSON.stringify({ id: id })
-                });
+                const sql = `DELETE FROM persons WHERE id = ${id}`;
+                await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
                 return true;
             },
 
+            // 插入任务
             async addTask(data) {
-                const params = {
-                    model_name: 'tasks',
-                    data: {
-                        fromPersonld: data.fromPersonId,
-                        toPersonld: data.toPersonId,
-                        content: data.content,
-                        deadline: data.deadline || '',
-                        book_status: '待完成'
-                    }
-                };
-                const result = await callYesApi('App.SuperTable.ICanDolt', params);
-                console.log('✅ 任务创建结果:', result);
-                return { id: result.id || result.insert_id, ...data, status: '待完成' };
+                const sql = `INSERT INTO tasks (fromPersonld, toPersonld, content, deadline, book_status, add_time) VALUES ('${data.fromPersonId}', '${data.toPersonId}', '${data.content}', '${data.deadline || ''}', '待完成', NOW())`;
+                const result = await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
+                return { id: result.insert_id || Date.now(), ...data, status: '待完成' };
             },
 
+            // 更新任务状态
             async updateTask(id, data) {
-                await callYesApi('App.SuperTable.ICanDolt', {
-                    model_name: 'tasks',
-                    action: 'update',
-                    where: JSON.stringify({ id: id }),
-                    data: { book_status: data.status }
-                });
+                const sql = `UPDATE tasks SET book_status = '${data.status}' WHERE id = ${id}`;
+                await callYesApi('App.SuperTable.FreeUpdate', { sql: sql });
                 return true;
             }
         };
 
         // ================================================================
-        //  4. 应用主逻辑（与之前完全相同，只调用 Store 接口）
+        //  4. 应用主逻辑（与之前相同，但调用 Store 方法）
         // ================================================================
         const App = {
             projects: [],
@@ -1040,7 +996,7 @@
             searchKeyword: '',
 
             async init() {
-                console.log('🚀 初始化应用（通用接口版）...');
+                console.log('🚀 初始化应用（直连版）...');
                 await this.syncData();
                 this.renderAll();
                 setInterval(() => this.syncData(), 5000);
@@ -1051,28 +1007,24 @@
                     this.updateCounts();
                 });
                 document.getElementById('syncStatus').textContent = '🟢 在线';
-                console.log('✅ 应用初始化完成');
             },
 
             async syncData() {
                 try {
-                    console.log('🔄 同步数据...');
                     const data = await Store.loadAllData();
                     this.projects = data.projects;
                     this.persons = data.persons;
                     this.tasks = data.tasks;
-                    console.log(`📊 同步后: ${this.persons.length} 个小人`);
                     this.renderAll();
                     document.getElementById('syncStatus').textContent = '🟢 在线';
                 } catch (e) {
-                    console.warn('⚠️ 同步失败，使用本地缓存', e);
+                    console.warn('⚠️ 同步失败', e);
                     document.getElementById('syncStatus').textContent = '⚠️ 同步失败';
                     document.getElementById('syncStatus').className = 'status-indicator offline';
                 }
             },
 
             renderAll() {
-                console.log('🖥️ 渲染所有组件');
                 this.renderProjects();
                 this.renderPersonsAndSelects();
                 this.renderPersonManage();
@@ -1110,7 +1062,6 @@
                 return div.innerHTML;
             },
 
-            // ---- 项目大屏 ----
             renderProjects() {
                 const grid = document.getElementById('projectGrid');
                 const now = new Date();
@@ -1195,7 +1146,6 @@
                 document.getElementById('projectCount').textContent = `${filtered.length} 个项目`;
             },
 
-            // ---- 任务清单 ----
             renderTaskList() {
                 const sel = document.getElementById('taskListFilter');
                 const personId = sel.value;
@@ -1272,7 +1222,6 @@
                 container.innerHTML = html;
             },
 
-            // ---- 小人相关 ----
             renderPersonsAndSelects() {
                 this.renderPersons();
                 this.renderTaskSelects();
@@ -1504,18 +1453,13 @@
         // ================================================================
         function showModal(id) {
             const el = document.getElementById(id);
-            if (el) {
-                el.classList.add('active');
-            } else {
-                console.error('❌ 找不到模态框:', id);
-            }
+            if (el) el.classList.add('active');
+            else console.error('找不到模态框:', id);
         }
 
         function hideModal(id) {
             const el = document.getElementById(id);
-            if (el) {
-                el.classList.remove('active');
-            }
+            if (el) el.classList.remove('active');
         }
 
         document.querySelectorAll('.modal-overlay').forEach(el => {
@@ -1544,7 +1488,7 @@
         window.toast = toast;
 
         document.addEventListener('DOMContentLoaded', () => App.init());
-        console.log('🚀 任务平台已启动（通用接口版）');
+        console.log('🚀 任务平台已启动（直连版）');
     </script>
 </body>
 </html>
